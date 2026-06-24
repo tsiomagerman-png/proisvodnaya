@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр по производной — ЕГЭ №8</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <button type="button" class="header-brand header-home-link" id="header-home-link" title="На главную">
+          <span class="header-icon" aria-hidden="true">📈</span>
+          <div class="header-titles">
+            <span class="header-title">Тренажёр по производной</span>
+            <span class="subtitle">№8. Функция и её производная · Графические задания ЕГЭ</span>
+          </div>
+        </button>
+        <div class="header-stats" id="header-stats" title="Решено заданий">
+          <span class="header-stats-icon" aria-hidden="true">🏆</span>
+          <span id="header-stats-text">0 решено</span>
+        </div>
+      </div>
+      <p class="tutor-credit">Личный репетитор — Циома Герман Александрович</p>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main>
+    <section id="home" class="screen active">
+      <p class="home-intro">Выберите прототип для тренировки или откройте раздел «Теория» — там разбор всех типов заданий и справочник по производной.</p>
+      <div class="menu-grid">
+        <button class="menu-card" data-prototype="1">
+          <span class="menu-card-num">1</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Наименьшая / наибольшая производная</span>
+            <span class="menu-card-desc">Выберите точку с min или max значением f′(x)</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="2">
+          <span class="menu-card-num">2</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Точки на промежутках убывания / возрастания</span>
+            <span class="menu-card-desc">Посчитайте точки, где f′ &lt; 0 или f′ &gt; 0</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="3">
+          <span class="menu-card-num">3</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Количество точек с положит. / отриц. производной</span>
+            <span class="menu-card-desc">Сравните знак f′ в отмеченных точках</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="4">
+          <span class="menu-card-num">4</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Количество решений f′(x) = 0</span>
+            <span class="menu-card-desc">Найдите число экстремумов функции f</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="5">
+          <span class="menu-card-num">5</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Количество точек максимума / минимума</span>
+            <span class="menu-card-desc">Подсчитайте max или min на отрезке</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="6">
+          <span class="menu-card-num">6</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Точка экстремума на отрезке</span>
+            <span class="menu-card-desc">Найдите x, где f′(x) = 0 на отрезке</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card" data-prototype="7">
+          <span class="menu-card-num">7</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Наименьшее / наибольшее значение на отрезке</span>
+            <span class="menu-card-desc">Определите точку min или max функции f</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="menu-card menu-card-theory" data-nav="theory">
+          <span class="menu-card-num">📚</span>
+          <div class="menu-card-body">
+            <span class="menu-card-title">Теория и разбор</span>
+            <span class="menu-card-desc">Производная, связь графиков f и f′, решение всех прототипов</span>
+          </div>
+          <span class="menu-card-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div id="stats-panel" class="stats-panel"></div>
+    </section>
+
+    <section id="prototype-1" class="screen prototype-screen" data-prototype="1"></section>
+    <section id="prototype-2" class="screen prototype-screen" data-prototype="2"></section>
+    <section id="prototype-3" class="screen prototype-screen" data-prototype="3"></section>
+    <section id="prototype-4" class="screen prototype-screen" data-prototype="4"></section>
+    <section id="prototype-5" class="screen prototype-screen" data-prototype="5"></section>
+    <section id="prototype-6" class="screen prototype-screen" data-prototype="6"></section>
+    <section id="prototype-7" class="screen prototype-screen" data-prototype="7"></section>
+
+    <section id="theory" class="screen theory-screen"></section>
+  </main>
+
+  <footer class="footer">
+    <span>Личный репетитор Циома Герман Александрович</span>
+  </footer>
+
+  <script src="js/graphGenerator.js"></script>
+  <script src="js/taskLogic.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
